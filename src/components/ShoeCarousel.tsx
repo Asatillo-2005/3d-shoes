@@ -1,255 +1,243 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 interface Shoe {
   id: number
   name: string
-  subtitle: string
   price: string
-  color: string
+  colors: string[]
+  sizes: number[]
   gradientFrom: string
   gradientTo: string
-  sizes: number[]
-  description: string
 }
 
 const shoes: Shoe[] = [
   {
     id: 1,
-    name: 'Nike Air Max 270',
-    subtitle: 'React ENG',
-    price: '$170',
-    color: 'Red/Black',
+    name: 'Nike Impact 4',
+    price: '$250.90',
+    colors: ['#e63946', '#1a1a2e', '#f8f8f8'],
+    sizes: [6, 7, 8, 9, 10, 11],
     gradientFrom: '#e63946',
     gradientTo: '#ff006e',
-    sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11],
-    description: 'The Nike Air Max 270 React ENG combines lifestyle versatility with the comfort of React foam and Air Max 270.',
   },
   {
     id: 2,
-    name: 'Nike Air Jordan 1',
-    subtitle: 'Retro High OG',
-    price: '$180',
-    color: 'Blue/White',
-    gradientFrom: '#4361ee',
-    gradientTo: '#3a0ca3',
-    sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11],
-    description: 'The Air Jordan 1 Retro High OG brings a fresh perspective to the iconic silhouette that started it all.',
+    name: 'Nike Air Max 1',
+    price: '$195.55',
+    colors: ['#e63946', '#333333', '#f8f8f8'],
+    sizes: [6, 7, 8, 9, 10, 11],
+    gradientFrom: '#cc0000',
+    gradientTo: '#ff3333',
   },
   {
     id: 3,
-    name: 'Nike Air Force 1',
-    subtitle: "Low '07",
-    price: '$110',
-    color: 'White/White',
-    gradientFrom: '#90e0ef',
-    gradientTo: '#00b4d8',
-    sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11],
-    description: "The radiance lives on with the Air Force 1 '07, a clean recreation of the basketball original with premium leather.",
+    name: 'Nike Air Max INTRLK Lite',
+    price: '$213.55',
+    colors: ['#c0c0c0', '#1a1a2e', '#f8f8f8'],
+    sizes: [6, 7, 8, 9, 10, 11],
+    gradientFrom: '#999999',
+    gradientTo: '#cccccc',
   },
   {
     id: 4,
     name: 'Nike Dunk Low',
-    subtitle: 'Panda',
-    price: '$110',
-    color: 'Black/White',
-    gradientFrom: '#2d2d2d',
-    gradientTo: '#555555',
-    sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11],
-    description: 'Created for the hardwood but taken to the streets, the Nike Dunk Low Panda returns with crisp overlays.',
+    price: '$160.00',
+    colors: ['#4361ee', '#1a1a2e', '#f8f8f8'],
+    sizes: [6, 7, 8, 9, 10, 11],
+    gradientFrom: '#4361ee',
+    gradientTo: '#3a0ca3',
   },
   {
     id: 5,
     name: 'Nike Air Max 90',
-    subtitle: 'Essential',
-    price: '$130',
-    color: 'Green/Black',
+    price: '$185.00',
+    colors: ['#06d6a0', '#1a1a2e', '#f8f8f8'],
+    sizes: [6, 7, 8, 9, 10, 11],
     gradientFrom: '#06d6a0',
     gradientTo: '#118ab2',
-    sizes: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11],
-    description: 'Nothing as iconic satisfies like an original. The Air Max 90 stays true to its roots with waffle outsole and classic design.',
   },
 ]
 
 export default function ShoeCarousel() {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [selectedSize, setSelectedSize] = useState<number | null>(null)
-  const [isAnimating, setIsAnimating] = useState(false)
+  const [selectedSize, setSelectedSize] = useState(8)
 
   const activeShoe = shoes[activeIndex]
 
   const goToSlide = (index: number) => {
-    if (isAnimating || index === activeIndex) return
-    setIsAnimating(true)
     setActiveIndex(index)
-    setSelectedSize(null)
-    setTimeout(() => setIsAnimating(false), 800)
   }
-
-  const nextSlide = () => {
-    goToSlide((activeIndex + 1) % shoes.length)
-  }
-
-  const prevSlide = () => {
-    goToSlide((activeIndex - 1 + shoes.length) % shoes.length)
-  }
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (!isAnimating) {
-        nextSlide()
-      }
-    }, 5000)
-    return () => clearInterval(interval)
-  }, [activeIndex, isAnimating])
 
   return (
-    <section className="min-h-screen bg-dark-gradient relative overflow-hidden pt-24 pb-16">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0">
-        <div
-          className="absolute top-1/4 -left-32 w-96 h-96 rounded-full opacity-20 blur-3xl transition-all duration-1000"
-          style={{ background: `radial-gradient(circle, ${activeShoe.gradientFrom}, transparent)` }}
-        />
-        <div
-          className="absolute bottom-1/4 -right-32 w-96 h-96 rounded-full opacity-20 blur-3xl transition-all duration-1000"
-          style={{ background: `radial-gradient(circle, ${activeShoe.gradientTo}, transparent)` }}
-        />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none">
-          <span className="text-[20vw] font-black text-white/[0.02] tracking-wider">NIKE</span>
+    <section className="h-screen w-full bg-[#1a1a2e] relative overflow-hidden flex items-center">
+      {/* Bottom-left abstract liquid decoration */}
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] pointer-events-none z-0">
+        <svg viewBox="0 0 300 300" className="w-full h-full opacity-80">
+          <defs>
+            <linearGradient id="liquidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#7b2ff7" />
+              <stop offset="50%" stopColor="#e040fb" />
+              <stop offset="100%" stopColor="#1a237e" />
+            </linearGradient>
+          </defs>
+          <path d="M0,300 C50,250 30,200 80,150 C130,100 100,80 150,50 C180,30 140,80 120,120 C100,160 150,180 100,220 C50,260 80,280 0,300 Z" fill="url(#liquidGrad)" />
+          <path d="M0,300 C40,270 60,230 50,190 C40,150 70,130 60,100 C50,80 30,110 40,150 C50,190 20,220 0,260 Z" fill="#4a148c" opacity="0.6" />
+        </svg>
+      </div>
+
+      {/* NIKE watermark text */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-[1]">
+        <span className="text-[18vw] font-black text-white/[0.04] tracking-[0.1em] select-none">NIKE</span>
+      </div>
+
+      {/* Diagonal colorful stripes */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-[30%] -translate-y-1/2 pointer-events-none z-[2] rotate-[-20deg]">
+        <div className="flex gap-3">
+          <div className="w-[60px] h-[400px] rounded-full bg-gradient-to-b from-[#ff006e] to-[#e63946] opacity-80"></div>
+          <div className="w-[60px] h-[400px] rounded-full bg-gradient-to-b from-[#e040fb] to-[#aa00ff] opacity-70 translate-y-8"></div>
+          <div className="w-[60px] h-[400px] rounded-full bg-gradient-to-b from-[#00bcd4] to-[#2979ff] opacity-70 translate-y-16"></div>
+          <div className="w-[60px] h-[400px] rounded-full bg-gradient-to-b from-[#304ffe] to-[#1a237e] opacity-60 translate-y-24"></div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
-          {/* Left Content */}
-          <div className="space-y-8" key={activeShoe.id}>
-            <div className="animate-slide-left">
-              <p className="text-sm font-semibold tracking-[0.3em] uppercase mb-2" style={{ color: activeShoe.gradientFrom }}>
-                Just Do It
-              </p>
-              <h1 className="text-5xl md:text-7xl font-black text-white leading-tight">
-                {activeShoe.name}
-              </h1>
-              <h2 className="text-2xl md:text-3xl font-light text-white/60 mt-2">
-                {activeShoe.subtitle}
-              </h2>
-            </div>
+      {/* Main content grid */}
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-8 grid grid-cols-[280px_1fr_200px] items-center h-full pt-20">
+        
+        {/* LEFT PANEL - Product Info */}
+        <div className="flex flex-col justify-center space-y-6">
+          <div>
+            <h1 className="text-white text-3xl font-bold leading-tight">{activeShoe.name}</h1>
+            <p className="text-white/80 text-xl mt-1">{activeShoe.price}</p>
+          </div>
 
-            <p className="text-white/50 text-lg max-w-md animate-slide-left" style={{ animationDelay: '0.2s' }}>
-              {activeShoe.description}
-            </p>
-
-            <div className="animate-slide-left" style={{ animationDelay: '0.3s' }}>
-              <span className="text-4xl font-bold text-white">{activeShoe.price}</span>
-              <span className="text-white/40 ml-3 line-through text-lg">$220</span>
-            </div>
-
-            {/* Size selector */}
-            <div className="animate-slide-left" style={{ animationDelay: '0.4s' }}>
-              <p className="text-white/60 text-sm font-medium mb-3">Select Size (US)</p>
-              <div className="flex flex-wrap gap-2">
-                {activeShoe.sizes.map((size) => (
-                  <button
-                    key={size}
-                    onClick={() => setSelectedSize(size)}
-                    className={`w-12 h-12 rounded-lg text-sm font-medium transition-all duration-300 ${
-                      selectedSize === size
-                        ? 'text-white scale-105'
-                        : 'bg-white/5 text-white/60 hover:bg-white/10 hover:text-white border border-white/10'
-                    }`}
-                    style={selectedSize === size ? { background: `linear-gradient(135deg, ${activeShoe.gradientFrom}, ${activeShoe.gradientTo})` } : {}}
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex items-center gap-4 animate-slide-left" style={{ animationDelay: '0.5s' }}>
-              <button
-                className="px-8 py-4 rounded-full text-white font-semibold text-sm tracking-wide transition-all duration-300 hover:scale-105 pulse-glow"
-                style={{ background: `linear-gradient(135deg, ${activeShoe.gradientFrom}, ${activeShoe.gradientTo})` }}
-              >
-                Add to Cart
-              </button>
-              <button className="px-8 py-4 rounded-full text-white font-semibold text-sm tracking-wide border border-white/20 hover:bg-white/5 transition-all duration-300">
-                View Details
-              </button>
+          {/* Colors */}
+          <div>
+            <p className="text-white/60 text-xs font-semibold tracking-wider uppercase mb-2">Colors</p>
+            <div className="flex gap-2">
+              {activeShoe.colors.map((color, i) => (
+                <div
+                  key={i}
+                  className="w-5 h-5 rounded-full border-2 border-white/20 cursor-pointer hover:scale-110 transition-transform"
+                  style={{ backgroundColor: color }}
+                />
+              ))}
             </div>
           </div>
 
-          {/* Right - Shoe Display */}
-          <div className="relative flex items-center justify-center">
-            <div
-              className="absolute w-[400px] h-[400px] md:w-[500px] md:h-[500px] rounded-full opacity-30 blur-2xl transition-all duration-1000"
-              style={{ background: `radial-gradient(circle, ${activeShoe.gradientFrom}40, transparent 70%)` }}
-            />
-            <div className="relative w-[350px] h-[350px] md:w-[500px] md:h-[500px] flex items-center justify-center">
-              <div className="animate-float shoe-shadow transition-all duration-700" key={`shoe-${activeShoe.id}`}>
-                <svg width="420" height="280" viewBox="0 0 420 280" className="drop-shadow-2xl">
-                  <ellipse cx="210" cy="240" rx="160" ry="20" fill="rgba(0,0,0,0.3)" />
-                  <path d="M60 200 Q70 230 120 240 L300 240 Q350 230 360 200 L340 195 Q330 220 300 225 L120 225 Q90 220 80 195 Z" fill="#ffffff" opacity="0.9" />
-                  <path d="M70 195 Q80 210 120 215 L300 215 Q340 210 350 195 L345 185 Q335 200 300 205 L120 205 Q85 200 75 185 Z" fill={activeShoe.gradientFrom} opacity="0.8" />
-                  <path d="M80 185 Q90 120 150 90 L250 70 Q330 80 350 130 L355 185 Q345 190 300 195 L120 195 Q85 190 80 185 Z" fill={activeShoe.gradientFrom} />
-                  <path d="M100 175 Q110 130 160 105 L240 85 Q310 95 335 140 L340 175 Q330 180 290 183 L130 183 Q105 180 100 175 Z" fill={activeShoe.gradientTo} opacity="0.7" />
-                  <path d="M120 165 Q180 140 250 145 Q300 148 340 135 L335 140 Q295 155 245 152 Q180 148 130 170 Z" fill="#ffffff" opacity="0.9" />
-                  <path d="M80 185 Q75 170 85 155 Q95 145 120 140 L140 140 Q110 150 100 165 Q92 175 95 185 Z" fill="rgba(255,255,255,0.2)" />
-                  <path d="M330 130 Q345 135 355 155 L358 185 Q355 188 350 190 L348 155 Q345 140 332 135 Z" fill="rgba(0,0,0,0.2)" />
-                  <path d="M280 70 Q320 72 340 90 Q350 100 350 120 L345 115 Q340 98 325 88 Q310 78 280 76 Z" fill="rgba(255,255,255,0.15)" />
-                  <path d="M170 95 L175 90 M190 88 L195 83 M210 84 L215 79 M230 82 L235 77 M250 80 L255 75" stroke="rgba(255,255,255,0.5)" strokeWidth="2" fill="none" />
-                </svg>
-              </div>
-              <div className="absolute top-10 right-10 w-3 h-3 rounded-full animate-pulse" style={{ backgroundColor: activeShoe.gradientFrom }} />
-              <div className="absolute bottom-20 left-10 w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: activeShoe.gradientTo, animationDelay: '0.5s' }} />
-              <div className="absolute top-20 left-20 w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: activeShoe.gradientFrom, animationDelay: '1s' }} />
+          {/* Sizes */}
+          <div>
+            <p className="text-white/60 text-xs font-semibold tracking-wider uppercase mb-2">Size</p>
+            <div className="flex flex-wrap gap-2">
+              {activeShoe.sizes.map((size) => (
+                <button
+                  key={size}
+                  onClick={() => setSelectedSize(size)}
+                  className={`w-9 h-9 rounded-full text-xs font-medium transition-all duration-200 ${
+                    selectedSize === size
+                      ? 'bg-white text-[#1a1a2e] font-bold scale-110'
+                      : 'bg-transparent text-white/60 border border-white/20 hover:border-white/50'
+                  }`}
+                >
+                  {size}
+                </button>
+              ))}
             </div>
           </div>
+
+          {/* BUY Button */}
+          <button className="w-full py-3 rounded-lg bg-[#e63946] text-white font-bold text-sm tracking-wide hover:bg-[#ff006e] transition-colors mt-4">
+            BUY
+          </button>
         </div>
 
-        {/* Carousel Controls */}
-        <div className="flex items-center justify-between mt-8">
-          <div className="flex items-center gap-4">
-            <button onClick={prevSlide} className="w-12 h-12 rounded-full glass flex items-center justify-center text-white hover:bg-white/10 transition-all">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <button onClick={nextSlide} className="w-12 h-12 rounded-full glass flex items-center justify-center text-white hover:bg-white/10 transition-all">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+        {/* CENTER - Hero Shoe */}
+        <div className="relative flex flex-col items-center justify-center">
+          {/* Main shoe SVG */}
+          <div className="relative z-10 animate-float">
+            <svg
+              width="500"
+              height="320"
+              viewBox="0 0 500 320"
+              className="shoe-shadow"
+            >
+              {/* Shoe sole */}
+              <ellipse cx="250" cy="280" rx="180" ry="18" fill="rgba(0,0,0,0.25)" />
+              <path d="M70 230 Q80 265 140 275 L360 275 Q410 265 420 230 L400 225 Q390 255 360 260 L140 260 Q100 255 90 225 Z" fill="#f5f5f5" />
+              {/* Midsole */}
+              <path d="M80 225 Q90 245 140 250 L360 250 Q400 245 410 225 L405 215 Q395 235 360 240 L140 240 Q95 235 85 215 Z" fill={activeShoe.gradientFrom} opacity="0.7" />
+              {/* Upper */}
+              <path d="M90 215 Q105 140 175 105 L300 80 Q390 92 415 150 L420 215 Q405 222 360 226 L140 226 Q95 222 90 215 Z" fill="#f8f8f8" />
+              {/* Overlay panel */}
+              <path d="M110 205 Q120 150 180 120 L290 100 Q370 110 395 160 L400 205 Q390 210 350 213 L150 213 Q115 210 110 205 Z" fill={activeShoe.gradientFrom} opacity="0.3" />
+              {/* Swoosh */}
+              <path d="M130 195 Q200 168 300 172 Q355 175 400 160 L395 166 Q350 182 295 179 Q200 175 140 200 Z" fill={activeShoe.gradientFrom} />
+              {/* Toe */}
+              <path d="M90 215 Q85 200 95 180 Q108 168 135 162 L155 162 Q125 172 112 188 Q102 200 105 215 Z" fill="rgba(255,255,255,0.4)" />
+              {/* Heel tab */}
+              <path d="M390 148 Q408 153 418 175 L421 215 Q418 218 414 220 L412 178 Q408 160 392 153 Z" fill="rgba(0,0,0,0.15)" />
+              {/* Collar */}
+              <path d="M335 80 Q378 83 400 103 Q412 115 412 138 L407 133 Q404 113 388 101 Q370 90 335 86 Z" fill="rgba(255,255,255,0.2)" />
+              {/* Laces */}
+              <path d="M195 110 L200 104 M218 103 L223 97 M240 99 L245 93 M262 97 L267 91 M284 95 L289 89" stroke={activeShoe.gradientFrom} strokeWidth="2.5" fill="none" opacity="0.6" />
+            </svg>
           </div>
 
-          {/* Shoe thumbnails */}
-          <div className="flex items-center gap-3">
+          {/* Bottom shoe thumbnails row */}
+          <div className="flex gap-3 mt-6 z-10">
             {shoes.map((shoe, index) => (
               <button
                 key={shoe.id}
                 onClick={() => goToSlide(index)}
-                className={`transition-all duration-300 rounded-xl overflow-hidden ${
-                  index === activeIndex ? 'w-16 h-16 ring-2 scale-110' : 'w-12 h-12 opacity-50 hover:opacity-80'
+                className={`w-14 h-14 rounded-lg flex items-center justify-center transition-all duration-300 ${
+                  index === activeIndex
+                    ? 'ring-2 ring-[#e63946] scale-110 bg-white/10'
+                    : 'bg-white/5 hover:bg-white/10 opacity-60 hover:opacity-100'
                 }`}
-                style={index === activeIndex ? { '--tw-ring-color': shoe.gradientFrom } as React.CSSProperties : {}}
               >
-                <div className="w-full h-full flex items-center justify-center rounded-xl" style={{ background: `linear-gradient(135deg, ${shoe.gradientFrom}40, ${shoe.gradientTo}40)` }}>
-                  <svg width="40" height="26" viewBox="0 0 420 280" className="opacity-80">
-                    <path d="M80 185 Q90 120 150 90 L250 70 Q330 80 350 130 L355 185 Q345 190 300 195 L120 195 Q85 190 80 185 Z" fill={shoe.gradientFrom} />
-                    <path d="M120 165 Q180 140 250 145 Q300 148 340 135 L335 140 Q295 155 245 152 Q180 148 130 170 Z" fill="#ffffff" opacity="0.9" />
-                  </svg>
-                </div>
+                <svg width="36" height="24" viewBox="0 0 500 320">
+                  <path d="M90 215 Q105 140 175 105 L300 80 Q390 92 415 150 L420 215 Q405 222 360 226 L140 226 Q95 222 90 215 Z" fill={shoe.gradientFrom} opacity="0.8" />
+                  <path d="M130 195 Q200 168 300 172 Q355 175 400 160 L395 166 Q350 182 295 179 Q200 175 140 200 Z" fill="#fff" opacity="0.9" />
+                </svg>
               </button>
             ))}
           </div>
+        </div>
 
-          {/* Slide counter */}
-          <div className="text-white/40 text-sm font-medium">
-            <span className="text-white font-bold text-lg">{String(activeIndex + 1).padStart(2, '0')}</span>
-            <span className="mx-2">/</span>
-            <span>{String(shoes.length).padStart(2, '0')}</span>
+        {/* RIGHT - Curved carousel thumbnails */}
+        <div className="relative flex flex-col items-center justify-center h-full">
+          <div className="relative w-[180px] h-[500px] flex flex-col items-end justify-center">
+            {shoes.map((shoe, index) => {
+              // Position in arc: offset from center
+              const offset = index - activeIndex
+              const y = offset * 90
+              const x = Math.abs(offset) * 20
+              const scale = index === activeIndex ? 1.15 : 0.85
+              const opacity = index === activeIndex ? 1 : 0.5
+
+              return (
+                <button
+                  key={shoe.id}
+                  onClick={() => goToSlide(index)}
+                  className="absolute right-0 transition-all duration-500 ease-out"
+                  style={{
+                    transform: `translateY(${y}px) translateX(${x}px) scale(${scale})`,
+                    opacity,
+                    zIndex: index === activeIndex ? 10 : 5 - Math.abs(offset),
+                  }}
+                >
+                  <div className={`w-16 h-16 rounded-xl flex items-center justify-center border transition-all duration-300 ${
+                    index === activeIndex ? 'border-white/40 bg-white/10' : 'border-white/10 bg-white/5'
+                  }`}>
+                    <svg width="44" height="28" viewBox="0 0 500 320">
+                      <path d="M90 215 Q105 140 175 105 L300 80 Q390 92 415 150 L420 215 Q405 222 360 226 L140 226 Q95 222 90 215 Z" fill={shoe.gradientFrom} opacity="0.9" />
+                      <path d="M130 195 Q200 168 300 172 Q355 175 400 160 L395 166 Q350 182 295 179 Q200 175 140 200 Z" fill="#fff" opacity="0.9" />
+                    </svg>
+                  </div>
+                </button>
+              )
+            })}
           </div>
         </div>
       </div>
